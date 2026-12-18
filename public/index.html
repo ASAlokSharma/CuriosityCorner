@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curiosity Corner: complex things, simply explained</title>
+<meta name="description" content="Short, simple answers to big questions about science, technology, nature and space, with an analogy and a fun fact for each.">
+<meta name="theme-color" content="#0b0d2a">
+<link rel="icon" href="WebsiteLogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo-link" aria-label="Curiosity Corner home"><img src="WebsiteLogo.png" alt="Curiosity Corner" class="logo-img" width="150" height="56"></a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span class="menu-icon" aria-hidden="true"><span></span></span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <ul class="nav" id="siteNav">
+      <li><a href="index.html" aria-current="page">Topics</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="btn">Ask a question</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="sticker-row" aria-hidden="true">
+      <span class="sticker sticker-yellow">little answers, big wonder ✨</span>
+      <span class="sticker sticker-blue">made for curious brains</span>
+    </div>
+    <h1>Ask why. Get a simple answer.</h1>
+    <p class="hero-sub">Big questions about science, technology, nature and space, explained in plain words.</p>
+    <p class="wondering" aria-hidden="false">
+      <span>Right now someone is wondering</span>
+      <button type="button" class="wondering-q" id="wonderingQ">Why is the sky blue?</button>
+    </p>
+  </div>
+</section>
+
+<section class="finder" aria-label="Find a topic">
+  <div class="wrap">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+      <label for="searchBox" class="sr-only">Search topics</label>
+      <input type="search" id="searchBox" placeholder="Search, like &quot;rainbow&quot; or &quot;wifi&quot;" autocomplete="off">
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="topics" aria-label="Topics">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+<noscript><div class="wrap"><p>Topics need JavaScript to load. Please turn it on and refresh.</p></div></noscript>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <span class="sticker sticker-mint" aria-hidden="true">a tiny dose of wonder</span>
+        <h2>Get one new "why" in your inbox</h2>
+        <p>A short, simple explanation now and then. No spam. Reply to unsubscribe.</p>
+      </div>
+      <form class="sub-form" id="subForm" novalidate>
+        <label for="subEmail" class="sr-only">Your email</label>
+        <input type="email" id="subEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <div class="hp-field" aria-hidden="true"><label for="subWebsite">Leave empty</label><input type="text" id="subWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn btn-blue">Subscribe</button>
+        <p class="form-status" id="subStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <img src="WebsiteLogo.png" alt="Curiosity Corner" width="105" height="40">
+      <nav aria-label="Footer"><a href="index.html">Topics</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+      <p>&copy; 2026 Curiosity Corner. Made with &#10084; by <a href="https://ythaen.tech">Ythaen</a></p>
+    </div>
+  </div>
+</footer>
+<script src="topics.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

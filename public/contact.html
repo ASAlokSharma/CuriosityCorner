@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask a question: Curiosity Corner</title>
+<meta name="description" content="Send us a topic you want explained. We read every request.">
+<meta name="theme-color" content="#0b0d2a">
+<link rel="icon" href="WebsiteLogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo-link" aria-label="Curiosity Corner home"><img src="WebsiteLogo.png" alt="Curiosity Corner" class="logo-img" width="150" height="56"></a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span class="menu-icon" aria-hidden="true"><span></span></span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <ul class="nav" id="siteNav">
+      <li><a href="index.html">Topics</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+      <li><a href="contact.html" class="btn">Ask a question</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <div class="sticker-row" aria-hidden="true">
+      <span class="sticker sticker-blue">your question is a good one</span>
+      <span class="sticker sticker-mint">we read every note</span>
+    </div>
+    <h1>What are you wondering about?</h1>
+    <p>Send us a question or an idea and we will try to explain it, or add it to the site.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact-grid">
+    <div class="next">
+      <h2>What happens next</h2>
+      <ol>
+        <li><strong>You send your question</strong>It lands straight in our inbox.</li>
+        <li><strong>You get a confirmation</strong>A short email to say we have it.</li>
+        <li><strong>We write the answer</strong>Good questions become new topics on the site.</li>
+      </ol>
+    </div>
+
+    <form action="/api/contact" method="POST" class="contact-form" id="contactForm" novalidate>
+      <div class="field" id="f-name">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
+        <p class="field-error" id="e-name"></p>
+      </div>
+
+      <div class="field" id="f-email">
+        <label for="email">Your email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+        <p class="field-error" id="e-email"></p>
+      </div>
+
+      <div class="field" id="f-topic">
+        <label for="topic">What should we explain?</label>
+        <input type="text" id="topic" name="topic" placeholder="For example: How do dreams work?" maxlength="150" required>
+        <p class="field-error" id="e-topic"></p>
+      </div>
+
+      <fieldset class="field" id="f-category">
+        <legend>Category</legend>
+        <div class="pills">
+          <input type="radio" name="category" id="cat-science" value="science" checked><label for="cat-science" style="--c:var(--bulb)">Science</label>
+          <input type="radio" name="category" id="cat-technology" value="technology"><label for="cat-technology" style="--c:var(--gear)">Technology</label>
+          <input type="radio" name="category" id="cat-nature" value="nature"><label for="cat-nature" style="--c:var(--lens)">Nature</label>
+          <input type="radio" name="category" id="cat-space" value="space"><label for="cat-space" style="--c:var(--violet)">Space</label>
+          <input type="radio" name="category" id="cat-other" value="other"><label for="cat-other" style="--c:var(--paper-dim)">Other</label>
+        </div>
+        <p class="field-error" id="e-category"></p>
+      </fieldset>
+
+      <div class="field" id="f-message">
+        <label for="message">More details <span class="hint">(optional)</span></label>
+        <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Anything specific you want us to cover?"></textarea>
+        <p class="field-error" id="e-message"></p>
+      </div>
+
+      <div class="hp-field" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <button type="submit" class="btn" id="sendBtn">Send question</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <span class="sticker sticker-mint" aria-hidden="true">a tiny dose of wonder</span>
+        <h2>Get one new "why" in your inbox</h2>
+        <p>A short, simple explanation now and then. No spam. Reply to unsubscribe.</p>
+      </div>
+      <form class="sub-form" id="subForm" novalidate>
+        <label for="subEmail" class="sr-only">Your email</label>
+        <input type="email" id="subEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <div class="hp-field" aria-hidden="true"><label for="subWebsite">Leave empty</label><input type="text" id="subWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn btn-blue">Subscribe</button>
+        <p class="form-status" id="subStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="footer-bottom">
+      <img src="WebsiteLogo.png" alt="Curiosity Corner" width="105" height="40">
+      <nav aria-label="Footer"><a href="index.html">Topics</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+      <p>&copy; 2026 Curiosity Corner. Made with &#10084; by <a href="https://ythaen.tech">Ythaen</a></p>
+    </div>
+  </div>
+</footer>
+<script src="topics.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
